@@ -17,10 +17,18 @@ drive: { id: usb_backup, name: USB drive, keep: 200 }
 other_drives: [[local, Server disk, Main disk]]
 apps: [[Garage, Opens its own app, https://example.com]]
 links: [[Movies, [[Player, Watch, https://example.com]]]]
+sleep:                           # nightly totals in hours; any may be left out
+  asleep: sensor.my_sleep
+  deep: sensor.my_deep_sleep
+  rem: sensor.my_rem_sleep
+  light: sensor.my_light_sleep
+  awake: sensor.my_awake_time
+whites: { Warm: 2200, Soft: 2700, White: 4000 } # light choices in kelvin; this is the default
 entities:
   weather: weather.forecast_home
+  lamp: light.my_lamp
+  main: light.my_main_light
   scale: sensor.my_scale_weight
-  asleep: sensor.night_asleep
   nights: calendar.sleep_timeline
   sizes: todo.storage_sizes
 ```
